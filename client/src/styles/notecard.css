@@ -1,0 +1,144 @@
+/* Note Grid Styles */
+.note-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.section-divider {
+  border: none;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-top: 100px;
+}
+
+.empty-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+/* Note Card Styles */
+@keyframes cardIn { 
+  from { opacity: 0; transform: translateY(8px); } 
+  to { opacity: 1; transform: translateY(0); } 
+}
+
+.note-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid;
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  animation: cardIn 0.3s ease forwards;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 120px;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  /* Brighter border on hover - this can be handled via CSS brightness filter */
+  filter: brightness(1.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pin-badge {
+  font-size: 12px;
+  line-height: 1;
+  order: 2; /* Move to right */
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.card-body {
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  flex: 1;
+}
+
+.card-label {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: rgba(255,255,255,0.08); /* subtle tinted bg */
+  color: inherit;
+}
+
+.card-actions {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.note-card:hover .card-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(0,0,0,0.4);
+  color: var(--text-secondary);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(0,0,0,0.6);
+}
+
+.delete-btn:hover {
+  color: #ff6b6b;
+}

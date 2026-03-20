@@ -1,0 +1,5 @@
+# Client-specific ignores
+dist
+dist-ssr
+
+# The root .gitignore handles common items like node_modules, .env, and logs.
